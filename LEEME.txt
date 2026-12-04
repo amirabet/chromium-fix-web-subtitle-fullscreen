@@ -1,0 +1,44 @@
+SUBTÍTULOS A PANTALLA COMPLETA
+Extensión para Chrome, Edge, Brave y otros navegadores Chromium.
+
+INSTALAR
+1. Descomprime el zip en una carpeta que no vayas a borrar ni mover.
+2. Abre chrome://extensions (en Edge, edge://extensions).
+3. Activa "Modo de desarrollador".
+4. Pulsa "Cargar descomprimida" (en Edge, "Cargar desempaquetada") y elige
+   la carpeta que contiene manifest.json.
+5. Recarga las pestañas de vídeo que tuvieras abiertas.
+Si tenías un estilo o script de Tampermonkey para esto, desactívalo para
+saber que quien funciona es la extensión.
+
+ESTADO DE CADA SERVICIO
+Prime Video   Selector del foro; tú has comprobado que el estilo funciona.
+Disney+       Selectores tomados de proyectos de terceros. Sin probar.
+Netflix       Igual, sin probar.
+HBO Max       Igual, sin probar.
+Crunchyroll   Igual, sin probar.
+Vimeo         Igual, sin probar.
+SkyShowtime, Movistar Plus+, Filmin, Apple TV: sin selector. Solo actúa
+si los añades al plan B.
+
+SI EN UN SERVICIO SIGUEN DESAPARECIENDO
+Plan B: abre content.js con el Bloc de notas y pon el dominio en la lista
+CAPA_GENERICA_EN, por ejemplo:
+    const CAPA_GENERICA_EN = ["disneyplus.com"];
+Guarda, pulsa el botón de recargar de la extensión y recarga la pestaña.
+
+Selector propio: en la página del vídeo pulsa F12, y en la pestaña
+"Elements" busca (Ctrl+F) "subtitle", "caption" o "timedtext" mientras
+haya un subtítulo en pantalla. Añade la clase a SELECTORES en content.js.
+
+SERVICIO NUEVO
+Añade además su dominio a "matches" en manifest.json.
+
+POSIBLES EFECTOS
+El truco obliga al navegador a trabajar algo más al dibujar el vídeo, así
+que puede subir un poco el consumo de batería. Si en un servicio notas los
+subtítulos descolocados o el vídeo raro, quita su selector.
+
+PRIVACIDAD
+No pide permisos especiales, no envía datos y solo se ejecuta en los
+dominios que aparecen en manifest.json.
