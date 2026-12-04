@@ -4,7 +4,8 @@
 // pulsa "recargar" en chrome://extensions y recarga la pestaña del vídeo.
 
 const SELECTORES = [
-  ".atvwebplayersdk-captions-overlay",  // Prime Video (comprobado en el foro)
+  ".atvwebplayersdk-captions-overlay",  // Prime Video (otra versión)
+  ".atvwebplayersdk-captions-text",     // Prime Video (observado en el DOM)
   ".hive-subtitle-renderer-cue-window", // Disney+
   ".hive-subtitle-renderer-cue",        // Disney+
   ".dss-subtitle-renderer-cue",         // Disney+ (versión antigua)
@@ -17,7 +18,7 @@ const SELECTORES = [
 // PLAN B, desactivado por defecto. Si en un servicio los subtítulos siguen
 // desapareciendo, pon aquí su dominio y no hará falta conocer el selector.
 // Ejemplo: const CAPA_GENERICA_EN = ["disneyplus.com", "filmin.es"];
-const CAPA_GENERICA_EN = [];
+const CAPA_GENERICA_EN = ["primevideo.com"];
 
 const EFECTO = "brightness(1.000001)"; // visualmente imperceptible
 const CSS = `${SELECTORES.join(",\n")} { backdrop-filter: ${EFECTO} !important; }`;
@@ -26,8 +27,14 @@ const usarCapa = CAPA_GENERICA_EN.some(
   (d) => location.hostname === d || location.hostname.endsWith("." + d)
 );
 
+console.info(
+  `[Subtítulos a pantalla completa] Dominio detectado: ${location.hostname}. ` +
+    `Método aplicado: CSS por selectores${usarCapa ? " y capa genérica" : ""}.`
+);
+
 const estilos = new WeakMap(); // documento o shadow root -> su <style>
 let capa = null;
+let capaActiva = false;
 
 function inyectar(raiz) {
   let estilo = estilos.get(raiz);
@@ -58,6 +65,7 @@ function recorrer(raiz) {
 function actualizarCapa(hayVideo) {
   if (!hayVideo) {
     capa?.remove();
+    capaActiva = false;
     return;
   }
   if (!capa) {
@@ -71,6 +79,12 @@ function actualizarCapa(hayVideo) {
   }
   if (!capa.isConnected) document.documentElement.append(capa);
   if (!capa.matches(":popover-open")) capa.showPopover();
+  if (!capaActiva) {
+    console.info(
+      `[Subtítulos a pantalla completa] Capa genérica aplicada en ${location.hostname}.`
+    );
+    capaActiva = true;
+  }
 }
 
 function revisar() {

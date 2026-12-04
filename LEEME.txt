@@ -12,7 +12,7 @@ Si tenías un estilo o script de Tampermonkey para esto, desactívalo para
 saber que quien funciona es la extensión.
 
 ESTADO DE CADA SERVICIO
-Prime Video   Selector del foro; tú has comprobado que el estilo funciona.
+Prime Video   Selector observado en el DOM; efecto pendiente de probar.
 Disney+       Selectores tomados de proyectos de terceros. Sin probar.
 Netflix       Igual, sin probar.
 HBO Max       Igual, sin probar.
